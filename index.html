@@ -173,7 +173,9 @@
 
   /* ---- Compact top of page ---- */
   .explainer-top{ max-width:none; margin-bottom:16px; padding:14px 20px; }
-  .explainer-top p{ font-size:15px; margin:0; }
+  .explainer-top h2{ font-size:21px; margin:0 0 8px; }
+  .explainer-top p{ font-size:15px; line-height:1.6; margin:0 0 10px; }
+  .explainer-top p:last-child{ margin-bottom:0; }
   .cards{ margin-bottom:14px; }
   .controls{ gap:8px; padding:12px 18px; margin-bottom:18px; }
   details.more{ border-top:1px solid var(--line); padding-top:8px; }
@@ -279,7 +281,9 @@
 <main>
   <!-- Short intro: two sentences, so the map shows on the first screen. Longer notes sit below the map. -->
   <section class="explainer-top">
-    <p>Starting in 2027, the <b>Federal Scholarship Tax Credit (FSTC)</b> gives taxpayers a dollar-for-dollar federal tax credit of up to $1,700 ($3,400 for married couples filing jointly) for donations that fund K&ndash;12 scholarships, but only in states that opt in. The map shows each state&rsquo;s opt-in status and how much it could raise, based on projections from Democrats for Education Reform (DFER); change the assumptions and every number updates.</p>
+    <h2>What this tool shows</h2>
+    <p>Starting in 2027, the <b>Federal Scholarship Tax Credit (FSTC)</b> gives taxpayers a dollar-for-dollar federal tax credit, up to $1,700 per person ($3,400 for a married couple filing jointly), for donations to scholarship-granting organizations (SGOs) that fund K&ndash;12 scholarships. Only SGOs in states that opt in can receive these donations.</p>
+    <p>This tool estimates how much each state could raise, and how many scholarships that money could fund, using state projections from Democrats for Education Reform (DFER). Change the assumptions below, including how much donors give to SGOs in other states, and every number on the page updates. The <b>Scholarship usage examples</b> tab shows what a scholarship can pay for, and <b>Approved SGOs</b> lists the organizations states have approved so far. Opt-in statuses are as of <span class="js-asof"></span>.</p>
   </section>
 
   <!-- Headline summary cards (filled in by JavaScript) -->
@@ -366,7 +370,6 @@
         <div class="legend" id="legend"></div>
         <p class="mode-desc" id="mode-desc"></p>
         <div class="map-note">Hover or tap a state for a quick look; click or tap to see details. Small Northeastern states and DC are also shown as labeled boxes off the East Coast.</div>
-        <div class="map-note">Opt-in statuses are as of <span class="js-asof"></span>. The <b>Scholarship usage examples</b> tab shows what a scholarship can pay for, <b>Approved SGOs</b> lists the scholarship-granting organizations (SGOs) states have approved so far, and <b>Methodology</b> explains every estimate.</div>
       </div>
       <aside id="panel" aria-live="polite">
         <h3 id="panel-title">Click a state</h3>
