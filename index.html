@@ -171,6 +171,31 @@
   .methods li{ margin-bottom:8px; }
   .formula{ font-family:var(--mono); font-size:13px; background:var(--paper-2); border-left:4px solid var(--brass); padding:10px 14px; margin:0 0 14px; line-height:1.6; overflow-wrap:anywhere; }
 
+  /* ---- Compact top of page ---- */
+  .explainer-top{ max-width:none; margin-bottom:16px; padding:14px 20px; }
+  .explainer-top p{ font-size:15px; margin:0; }
+  .cards{ margin-bottom:14px; }
+  .controls{ gap:8px; padding:12px 18px; margin-bottom:18px; }
+  details.more{ border-top:1px solid var(--line); padding-top:8px; }
+  details.more > summary{ cursor:pointer; list-style:none; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; padding:4px 0; }
+  details.more > summary::-webkit-details-marker{ display:none; }
+  details.more > summary .more-t{ font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass-dark); font-weight:500; }
+  details.more > summary .more-t::before{ content:"\25B8  "; color:var(--brass); }
+  details.more[open] > summary .more-t::before{ content:"\25BE  "; }
+  details.more > summary .more-sum{ font-size:12.5px; color:var(--ink-soft); }
+  details.more > summary:hover .more-t{ color:var(--ink); }
+  .more-body{ display:flex; flex-direction:column; gap:10px; padding-top:10px; }
+  .mode-row{ display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; margin-bottom:12px; }
+  .mode-row .group-label{ margin:0; }
+  #map-wrap .mode-desc{ margin:10px 0 0; font-size:13px; }
+  .quick.inline{ padding-left:0; }
+  header.masthead{ padding-top:20px; padding-bottom:14px; }
+  header.masthead .title{ font-size:clamp(24px,3vw,34px); }
+  .card{ padding:12px 14px 12px; }
+  .card .k{ margin-bottom:4px; }
+  .card .v{ font-size:clamp(24px,2.6vw,30px); }
+  .card .s{ font-size:12px; margin-top:4px; line-height:1.4; }
+
   /* ---- Cross-state controls ---- */
   .ctrl-sub{ font-family:var(--mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.12em; color:var(--brass-dark); font-weight:500; border-top:1px solid var(--line); padding-top:12px; margin-top:4px; }
 
@@ -226,8 +251,12 @@
     .methods p, .methods li{ font-size:14.5px; }
   }
   @media (max-width:460px){
-    .cards{ grid-template-columns:1fr; gap:10px; }
-    .card .v{ font-size:28px; }
+    .cards{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+    .card{ padding:10px 10px 10px; }
+    .card .k{ font-size:9.5px; letter-spacing:0.06em; }
+    .card .v{ font-size:22px; }
+    .card .s{ font-size:11px; }
+    .fam-cards{ grid-template-columns:1fr; }
   }
 </style>
 </head>
@@ -248,10 +277,9 @@
 </header>
 
 <main>
+  <!-- Short intro: two sentences, so the map shows on the first screen. Longer notes sit below the map. -->
   <section class="explainer-top">
-    <h2>What this tool shows</h2>
-    <p>Starting in 2027, the <b>Federal Scholarship Tax Credit (FSTC)</b> gives taxpayers a dollar-for-dollar federal tax credit, up to $1,700 per person ($3,400 for a married couple filing jointly), for donations to <b>scholarship-granting organizations (SGOs)</b> that fund K&ndash;12 scholarships. Only SGOs in states that opt in can receive these donations.</p>
-    <p>This tool estimates how much each state could raise, and how many scholarships that money could fund, using state projections from Democrats for Education Reform (DFER). Change the assumptions below, including how much donors give to SGOs in other states, and every number on the page updates. The <b>Scholarship usage examples</b> tab shows what a scholarship can pay for, and <b>Approved SGOs</b> lists the organizations states have approved so far. Opt-in statuses are as of <span class="js-asof"></span>.</p>
+    <p>Starting in 2027, the <b>Federal Scholarship Tax Credit (FSTC)</b> gives taxpayers a dollar-for-dollar federal tax credit of up to $1,700 ($3,400 for married couples filing jointly) for donations that fund K&ndash;12 scholarships, but only in states that opt in. The map shows each state&rsquo;s opt-in status and how much it could raise, based on projections from Democrats for Education Reform (DFER); change the assumptions and every number updates.</p>
   </section>
 
   <!-- Headline summary cards (filled in by JavaScript) -->
@@ -267,17 +295,21 @@
   <div class="group-label">Assumptions</div>
   <div class="controls">
     <div class="control-row">
-      <label for="rate">Participation rate<small>Share of eligible taxpayers who give the full credit amount</small></label>
+      <label for="rate">Participation rate<small>Share of eligible taxpayers who give the full credit; 2&ndash;3% is typical of state tax-credit programs</small></label>
       <input type="range" id="rate" min="1" max="50" step="1" value="15" aria-describedby="rate-quick">
       <span class="val" id="rate-val">15%</span>
+      <span class="quick inline" id="rate-quick">
+        <span>DFER benchmarks:</span>
+        <button type="button" data-rate="3">3%</button>
+        <button type="button" data-rate="15">15%</button>
+        <button type="button" data-rate="30">30%</button>
+      </span>
     </div>
-    <div class="quick" id="rate-quick">
-      <span>DFER benchmarks:</span>
-      <button type="button" data-rate="3">3%</button>
-      <button type="button" data-rate="15">15%</button>
-      <button type="button" data-rate="30">30%</button>
-      <span>(2&ndash;3% is typical of state tax-credit programs)</span>
-    </div>
+
+    <!-- Secondary assumptions: collapsed by default; the summary line shows their current values. -->
+    <details class="more" id="more">
+      <summary><span class="more-t">More assumptions</span> <span class="more-sum" id="more-sum"></span></summary>
+      <div class="more-body">
     <div class="control-row">
       <label for="avg">Average scholarship size</label>
       <span class="input-wrap"><span>$</span><input type="number" id="avg" min="1" step="100" value="5000" inputmode="decimal"></span>
@@ -308,7 +340,10 @@
       <input type="range" id="out-optin" min="0" max="50" step="1" value="3">
       <span class="val" id="out-optin-val">3%</span>
     </div>
-    <div class="control-note">Defaults: 25% and 3%. Set both to 0% to match DFER&rsquo;s projections, where everyone gives in their home state. Donors who give elsewhere give to opted-in states where they were born: gifts are split in proportion to how many of the state&rsquo;s residents were born in each opted-in state. <button type="button" id="reset">Reset to defaults</button></div>
+    <div class="control-note">Defaults: 25% and 3%. Set both to 0% to match DFER&rsquo;s projections, where everyone gives in their home state. Donors who give elsewhere give to opted-in states where they were born: gifts are split in proportion to how many of the state&rsquo;s residents were born in each opted-in state.</div>
+    <div class="control-note"><button type="button" id="reset">Reset all assumptions to defaults</button></div>
+      </div>
+    </details>
   </div>
 
   <!-- View tabs -->
@@ -318,21 +353,20 @@
   <!-- ============ VIEW: MAP ============ -->
   <section class="view" id="view-map" aria-label="Map">
     <div class="mode-row">
-      <div>
-        <div class="group-label">Color the map by</div>
-        <div class="modes" id="map-modes">
-          <button type="button" data-mode="status" class="active">Opt-in status</button>
-          <button type="button" data-mode="donations">Residents&rsquo; donations</button>
-          <button type="button" data-mode="flows">Cross-state flows</button>
-        </div>
+      <div class="group-label">Color the map by</div>
+      <div class="modes" id="map-modes">
+        <button type="button" data-mode="status" class="active">Opt-in status</button>
+        <button type="button" data-mode="donations">Residents&rsquo; donations</button>
+        <button type="button" data-mode="flows">Cross-state flows</button>
       </div>
     </div>
-    <p class="mode-desc" id="mode-desc"></p>
     <div class="layout">
       <div id="map-wrap">
         <div id="map"></div>
         <div class="legend" id="legend"></div>
+        <p class="mode-desc" id="mode-desc"></p>
         <div class="map-note">Hover or tap a state for a quick look; click or tap to see details. Small Northeastern states and DC are also shown as labeled boxes off the East Coast.</div>
+        <div class="map-note">Opt-in statuses are as of <span class="js-asof"></span>. The <b>Scholarship usage examples</b> tab shows what a scholarship can pay for, <b>Approved SGOs</b> lists the scholarship-granting organizations (SGOs) states have approved so far, and <b>Methodology</b> explains every estimate.</div>
       </div>
       <aside id="panel" aria-live="polite">
         <h3 id="panel-title">Click a state</h3>
@@ -1411,6 +1445,10 @@ function renderAll(){
   $("rate-val").textContent = fmtPct(ui.rate);
   $("out-optout-val").textContent = fmtPct(ui.outOptOut);
   $("out-optin-val").textContent = fmtPct(ui.outOptIn);
+  $("more-sum").textContent = `${ui.avg ? fmtMoneyFull(ui.avg) : "—"} average scholarship · ${ui.share != null ? fmtPct(ui.share) : "—"} for scholarships · ` +
+    `${fmtPct(ui.outOptOut)} of donors in states not opted in and ${fmtPct(ui.outOptIn)} in opted-in states give out of state`;
+  // Open the section if an input inside it is invalid, so its warning is visible.
+  if(!ui.scholOK) $("more").open = true;
   document.querySelectorAll("#rate-quick button").forEach(b => b.classList.toggle("active", +b.dataset.rate === Math.round(ui.rate * 100)));
   document.querySelectorAll("#out-optout-quick button").forEach(b => b.classList.toggle("active", +b.dataset.out === Math.round(ui.outOptOut * 100)));
   renderSummary(); renderMap(); renderPanel(); renderTable(); renderFamilies();
